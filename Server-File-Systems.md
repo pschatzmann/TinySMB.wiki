@@ -1,14 +1,14 @@
-The server accesses storage through the [`FileSystem`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_file_system.html) interface. All paths start with `/` and use `/` as separator.
+The server accesses storage through the [`FileSystem`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_file_system.html) interface. All paths start with `/` and use `/` as separator.
 
 ## SD_MMC and SD on the ESP32
 
-[`SDMMCFileSystem`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_s_d_m_m_c_file_system.html) (`SMB_SDMMC.h`) and [`SDCardFileSystem`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_s_d_card_file_system.html) (`SMB_SD.h`) are based on [`FileSystemFS`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_file_system_f_s.html). They also report the card size and free space to the clients.
+[`SDMMCFileSystem`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_s_d_m_m_c_file_system.html) (`SMB_SDMMC.h`) and [`SDCardFileSystem`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_s_d_card_file_system.html) (`SMB_SD.h`) are based on [`FileSystemFS`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_file_system_f_s.html). They also report the card size and free space to the clients.
 
 Start the SD driver (`SD_MMC.begin()` or `SD.begin()`) before the clients connect.
 
-Tested on a real ESP32 with the SD library over SPI (`SMB_SD.h`/[`SDCardFileSystem`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_s_d_card_file_system.html)), connected from Linux.
+Tested on a real ESP32 with the SD library over SPI (`SMB_SD.h`/[`SDCardFileSystem`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_s_d_card_file_system.html)), connected from Linux.
 
-On boards where the default SDMMC pins are not usable (e.g. they are shared with a camera, PSRAM/OPI flash, or other peripherals), construct [`SDMMCFileSystem`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_s_d_m_m_c_file_system.html) with the pins for your board and call `logPinSetup()` from `setup()` (after `SMBLogger.begin()`) to confirm the assignment and the result of `SD_MMC.setPins()` in the log:
+On boards where the default SDMMC pins are not usable (e.g. they are shared with a camera, PSRAM/OPI flash, or other peripherals), construct [`SDMMCFileSystem`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_s_d_m_m_c_file_system.html) with the pins for your board and call `logPinSetup()` from `setup()` (after `SMBLogger.begin()`) to confirm the assignment and the result of `SD_MMC.setPins()` in the log:
 
 ```cpp
 SDMMCFileSystem sdFiles(SD_MMC, /*clk*/42, /*cmd*/39, /*d0*/41, /*d1*/40, /*d2*/37, /*d3*/38);
@@ -25,7 +25,7 @@ void setup() {
 
 ## Any ESP32 file system: `FileSystemFS`
 
-[`FileSystemFS`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_file_system_f_s.html) works with every `fs::FS`, for example LittleFS:
+[`FileSystemFS`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_file_system_f_s.html) works with every `fs::FS`, for example LittleFS:
 
 ```cpp
 #include <LittleFS.h>
@@ -50,7 +50,7 @@ The server also only lists a directory once per open and caches the (pattern mat
 
 ## Arduino SD API: `FileSystemSD`
 
-`FileSystemSD<SDT, FileT>` works with libraries that follow the Arduino SD API (`open(path, mode)`, `exists()`, `mkdir()`, `remove()`, `File::seek()`, `File::openNextFile()` …). On other platforms than the ESP32, [`SDCardFileSystem`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_s_d_card_file_system.html) uses it with the standard `SD` library.
+`FileSystemSD<SDT, FileT>` works with libraries that follow the Arduino SD API (`open(path, mode)`, `exists()`, `mkdir()`, `remove()`, `File::seek()`, `File::openNextFile()` …). On other platforms than the ESP32, [`SDCardFileSystem`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_s_d_card_file_system.html) uses it with the standard `SD` library.
 
 The open modes can be passed to the constructor if a library uses different flags. Include the library's header before `SMB.h` so that the default modes are found.
 
@@ -62,7 +62,7 @@ The Arduino SD API has a few gaps:
 
 ## TinyFATFS: `FileSystemFatFs`
 
-[`FileSystemFatFs`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_file_system_fat_fs.html) (`SMB_FatFs.h`) uses the FatFs API of the [TinyFATFS](https://github.com/pschatzmann/TinyFATFS) library. It works with every arduino-fatfs driver: SD cards via __SPI or SDMMC, RAM disks, disk images on the desktop__ … Unlike the Arduino SD API, it supports timestamps, the rename of files and directories, shrinking files and the free space.
+[`FileSystemFatFs`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_file_system_fat_fs.html) (`SMB_FatFs.h`) uses the FatFs API of the [TinyFATFS](https://github.com/pschatzmann/TinyFATFS) library. It works with every arduino-fatfs driver: SD cards via __SPI or SDMMC, RAM disks, disk images on the desktop__ … Unlike the Arduino SD API, it supports timestamps, the rename of files and directories, shrinking files and the free space.
 
 Tested on a real ESP32 with a SD card over SPI, connected from Linux.
 
@@ -91,11 +91,11 @@ Clients keep many files open at the same time, while FAT on the ESP32 only allow
 
 ## Writing your own adapter
 
-Subclass [`FileSystem`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_file_system.html) and implement:
+Subclass [`FileSystem`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_file_system.html) and implement:
 
 | Method | Description |
 |---|---|
-| `stat(path, info)` | Fills [`FileInfo`](https://pschatzmann.github.io/TinySMB/html/structsmb_1_1_file_info.html) (name, isDirectory, size, modified); false if the path doesn't exist |
+| `stat(path, info)` | Fills [`FileInfo`](https://pschatzmann.github.io/TinySMB/structsmb_1_1_file_info.html) (name, isDirectory, size, modified); false if the path doesn't exist |
 | `listDir(path, callback)` | Calls the callback for each entry; stop when it returns false |
 | `read(path, offset, buffer, len)` / `write(...)` | Byte counts, -1 on error. Writing past the end must extend the file |
 | `createFile(path)` | Creates an empty file, or truncates an existing one |

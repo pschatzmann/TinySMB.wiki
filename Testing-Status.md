@@ -14,8 +14,8 @@ These tests run with `ctest` (see [desktop.md](Running-on-the-Desktop)):
 Done:
 
 - [x] Server on a real ESP32 with SD_MMC, connected from Linux (`mount -t cifs`/`smbclient`)
-- [x] Server on a real ESP32 with the SD library (SPI, `SMB_SD.h`/[`SDCardFileSystem`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_s_d_card_file_system.html)), connected from Linux
-- [x] Server on a real ESP32 with arduino-fatfs (SPI, `SMB_FatFs.h`/[`FileSystemFatFs`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_file_system_fat_fs.html)), connected from Linux
+- [x] Server on a real ESP32 with the SD library (SPI, `SMB_SD.h`/[`SDCardFileSystem`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_s_d_card_file_system.html)), connected from Linux
+- [x] Server on a real ESP32 with arduino-fatfs (SPI, `SMB_FatFs.h`/[`FileSystemFatFs`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_file_system_fat_fs.html)), connected from Linux
 - [x] Server with the Linux kernel client (`mount -t cifs`), tested against the desktop `smb-test` server. This
   uncovered a real bug: the kernel client queries `FileFullEaInformation` (info class 15) while listing/reading
   files, which the server rejected with `STATUS_INVALID_INFO_CLASS`, breaking the mount. Fixed by returning an
@@ -44,7 +44,7 @@ Done:
 Still to be done:
 
 - [ ] Server on a real ESP32 with SD_MMC: write throughput (only read throughput was measured so far)
-- [ ] Client on a real ESP32 with [`SMBFS`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_s_m_b_f_s.html)
+- [ ] Client on a real ESP32 with [`SMBFS`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_s_m_b_f_s.html)
 - [ ] Server with macOS Finder (`smb://ip/share`)
 - [ ] Client with a macOS share
 - [ ] Client with a real `STATUS_PENDING`: open a file on Samba which another client holds with an oplock, so that Samba must break the oplock first. The client logic is covered by the mock server test

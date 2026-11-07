@@ -1,4 +1,4 @@
-[`SMBClient`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_s_m_b_client.html) connects to a share on a Windows PC, a Mac, a NAS, a Samba server or an arduino-smb server, and reads and writes its files. It works with any Arduino `Client` (`WiFiClient`, `EthernetClient` …).
+[`SMBClient`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_s_m_b_client.html) connects to a share on a Windows PC, a Mac, a NAS, a Samba server or an arduino-smb server, and reads and writes its files. It works with any Arduino `Client` (`WiFiClient`, `EthernetClient` …).
 
 ## Features
 
@@ -8,7 +8,7 @@
 - Files with the Arduino `File` API: buffered `read()`/`write()`, `seek()`, `truncate()`, append mode
 - Directory listing, mkdir, rmdir, remove, rename, exists, stat and free space
 - Automatic reconnect when the connection was lost
-- ESP32: [`SMBFS`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_s_m_b_f_s.html) provides the share as `fs::FS`, so it can be used like SD or LittleFS
+- ESP32: [`SMBFS`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_s_m_b_f_s.html) provides the share as `fs::FS`, so it can be used like SD or LittleFS
 
 ## Example
 
@@ -42,7 +42,7 @@ void loop() {}
 
 Examples:
 
-- [smb-client-fs](https://github.com/pschatzmann/TinySMB/blob/main/examples/smb-client-fs/smb-client-fs.ino): ESP32 with [`SMBFS`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_s_m_b_f_s.html)
+- [smb-client-fs](https://github.com/pschatzmann/TinySMB/blob/main/examples/smb-client-fs/smb-client-fs.ino): ESP32 with [`SMBFS`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_s_m_b_f_s.html)
 - [smb-client-desktop](https://github.com/pschatzmann/TinySMB/blob/main/examples/desktop/smb-client-desktop/smb-client-desktop.ino): desktop version, see [desktop.md](Running-on-the-Desktop)
 
 ## SMBClient
@@ -53,8 +53,8 @@ Examples:
 | `end()` | Disconnects |
 | `isConnected()` | Checks the connection |
 | `lastStatus()` | NT status code of the last request, e.g. `STATUS_LOGON_FAILURE` |
-| `open(path, mode)` | Opens a file or directory and returns an [`SMBFile`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_s_m_b_file.html) |
-| `exists(path)`, `stat(path, info)` | Checks a path, provides its [`FileInfo`](https://pschatzmann.github.io/TinySMB/html/structsmb_1_1_file_info.html) (name, isDirectory, size, modified) |
+| `open(path, mode)` | Opens a file or directory and returns an [`SMBFile`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_s_m_b_file.html) |
+| `exists(path)`, `stat(path, info)` | Checks a path, provides its [`FileInfo`](https://pschatzmann.github.io/TinySMB/structsmb_1_1_file_info.html) (name, isDirectory, size, modified) |
 | `listDir(path, callback)` | Calls the callback for each entry; return `false` to stop |
 | `mkdir(path)`, `rmdir(path)`, `remove(path)` | Creates or deletes directories and files. `rmdir()` fails for a directory which is not empty |
 | `rename(from, to, replace)` | Renames or moves a file or directory |
@@ -73,17 +73,17 @@ Open modes:
 
 ## SMBFile
 
-[`SMBFile`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_s_m_b_file.html) is a `Stream` with the methods of the Arduino `File` class: `read()`, `write()`, `print()`, `available()`, `peek()`, `seek()`, `position()`, `size()`, `flush()`, `close()`, `name()`, `path()`, `isDirectory()`, `getLastWrite()`, `openNextFile()` and `rewindDirectory()`. In addition:
+[`SMBFile`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_s_m_b_file.html) is a `Stream` with the methods of the Arduino `File` class: `read()`, `write()`, `print()`, `available()`, `peek()`, `seek()`, `position()`, `size()`, `flush()`, `close()`, `name()`, `path()`, `isDirectory()`, `getLastWrite()`, `openNextFile()` and `rewindDirectory()`. In addition:
 
 - `truncate(size)` changes the file size.
 - `getNextEntry(info)` provides the next directory entry without opening it. This is faster than `openNextFile()`, which needs a request per file.
 - `setBufferSize(size)` changes the read and write buffer (default 4096 bytes). Reads and writes that are larger than the buffer are sent directly.
 
-Copies of an [`SMBFile`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_s_m_b_file.html) refer to the same open file. It is closed with `close()` or when the last copy is destroyed. The [`SMBClient`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_s_m_b_client.html) must outlive its files. After a reconnect, the files of the old connection are no longer valid.
+Copies of an [`SMBFile`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_s_m_b_file.html) refer to the same open file. It is closed with `close()` or when the last copy is destroyed. The [`SMBClient`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_s_m_b_client.html) must outlive its files. After a reconnect, the files of the old connection are no longer valid.
 
 ## ESP32: SMBFS
 
-[`SMBFS`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_s_m_b_f_s.html) provides the share as ESP32 file system. Code which works with SD or LittleFS also works with a share:
+[`SMBFS`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_s_m_b_f_s.html) provides the share as ESP32 file system. Code which works with SD or LittleFS also works with a share:
 
 ```cpp
 SMBFS smbFS(smbClient);

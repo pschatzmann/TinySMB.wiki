@@ -58,7 +58,7 @@ at the end: `smbServer.setTimingLog(true, 2000)` logs at most every 2 seconds, w
 
 | Part | Meaning |
 |---|---|
-| storage | [`FileSystem`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_file_system.html) reads and writes, plus the final close (which flushes written data) |
+| storage | [`FileSystem`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_file_system.html) reads and writes, plus the final close (which flushes written data) |
 | cpu | the rest of the request processing: parsing, copying and message signing |
 | send | sending the responses until the network stack accepted them |
 | receive | receiving the requests (mainly the data of writes) |

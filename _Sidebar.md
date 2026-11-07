@@ -7,4 +7,4 @@
 - [Usage Notes](Usage-Notes)
 - [Desktop](Running-on-the-Desktop)
 - [Testing Status](Testing-Status)
-- [API (Doxygen)](https://pschatzmann.github.io/TinySMB/html/)
+- [API (Doxygen)](https://pschatzmann.github.io/TinySMB/)

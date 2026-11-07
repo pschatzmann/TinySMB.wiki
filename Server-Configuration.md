@@ -1,4 +1,4 @@
-Call these methods on [`SMBServer`](https://pschatzmann.github.io/TinySMB/html/classsmb_1_1_s_m_b_server.html) before `begin()`. Users can also be changed while the server is running. The client configuration is described in [client.md](Client#configuration).
+Call these methods on [`SMBServer`](https://pschatzmann.github.io/TinySMB/classsmb_1_1_s_m_b_server.html) before `begin()`. Users can also be changed while the server is running. The client configuration is described in [client.md](Client#configuration).
 
 | Method | Default | Description |
 |---|---|---|

@@ -1,4 +1,4 @@
-Documentation of the [TinySMB](https://github.com/pschatzmann/TinySMB) library. The generated [API documentation](https://pschatzmann.github.io/TinySMB/html/) (Doxygen) describes all classes.
+Documentation of the [TinySMB](https://github.com/pschatzmann/TinySMB) library. The generated [API documentation](https://pschatzmann.github.io/TinySMB/) (Doxygen) describes all classes.
 
 - [Server](Server): features, file systems and an example.
   - [Connecting to the Server](Server-Connect): Windows, macOS and Linux, including mounting and troubleshooting.
